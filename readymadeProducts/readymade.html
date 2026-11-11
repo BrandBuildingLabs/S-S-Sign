@@ -597,7 +597,7 @@
 
         function applySavedTheme() {
             const savedTheme = localStorage.getItem(THEME_KEY);
-            const isDayMode = savedTheme === 'day';
+            const isDayMode = savedTheme !== 'night';
             document.body.classList.toggle('day-mode', isDayMode);
             themeToggle?.setAttribute('aria-label', isDayMode ? 'Switch to night mode' : 'Switch to day mode');
         }

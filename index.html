@@ -150,7 +150,7 @@
                 </div>
                 <h3 class="text-2xl font-semibold mb-2">Residential Nameplates</h3>
                 <p class="text-gray-400 mb-4">Custom home nameplates with premium stainless steel, gold, silver, and engraved finishes for a polished entrance.</p>
-                <a href="https://www.sssign.top/" class="text-blue-400 hover:underline">Explore Collection →</a>
+                <a href="preview.html?material=ss-nameplate-silver" class="text-blue-400 hover:underline">Explore Collection →</a>
             </div>
             <div id="commercial" class="glass p-8 rounded-2xl hover:scale-105 transition-transform group">
                 <div class="product-slider mb-6 rounded-lg">
@@ -206,7 +206,7 @@
                 </div>
                 <h3 class="text-2xl font-semibold mb-2">3D Steel Letters</h3>
                 <p class="text-gray-400 mb-4">Raised stainless steel letters for shops, offices, apartments, and building fronts with strong visibility.</p>
-                <a href="https://www.sssign.top/" class="text-blue-400 hover:underline">Explore Collection →</a>
+                <a href="preview.html?material=ss-letters-gold" class="text-blue-400 hover:underline">Explore Collection →</a>
             </div>
             <div id="industrial" class="glass p-8 rounded-2xl hover:scale-105 transition-transform group">
                 <div class="product-slider mb-6 rounded-lg">
@@ -223,7 +223,7 @@
                 </div>
                 <h3 class="text-2xl font-semibold mb-2">Industrial Signage</h3>
                 <p class="text-gray-400 mb-4">LED, acrylic, and durable letter signage built for commercial fronts, factories, and business branding.</p>
-                <a href="https://www.sssign.top/" class="text-blue-400 hover:underline">Explore Collection →</a>
+                <a href="preview.html?material=ss-letters-gold-LED" class="text-blue-400 hover:underline">Explore Collection →</a>
             </div>
             <div class="glass p-8 rounded-2xl hover:scale-105 transition-transform group">
                 <div class="product-slider mb-6 rounded-lg">
@@ -252,7 +252,7 @@
                 </div>
                 <h3 class="text-2xl font-semibold mb-2">Stone Engraving</h3>
                 <p class="text-gray-400 mb-4">Black granite, marble, and stone engraving work for foundation stones, memorial boards, and official plaques.</p>
-                <a href="https://www.sssign.top/" class="text-blue-400 hover:underline">Explore Collection →</a>
+                <a href="preview.html?material=granite-board-em" class="text-blue-400 hover:underline">Explore Collection →</a>
             </div>
             <div class="glass p-8 rounded-2xl hover:scale-105 transition-transform group">
                 <div class="product-slider mb-6 rounded-lg">
@@ -274,7 +274,7 @@
                 </div>
                 <h3 class="text-2xl font-semibold mb-2">Acrylic Nameplate</h3>
                 <p class="text-gray-400 mb-4">Clean acrylic nameplates with modern finishes, ideal for homes, offices, clinics, and apartment entrances.</p>
-                <a href="https://www.sssign.top/" class="text-blue-400 hover:underline">Explore Collection →</a>
+                <a href="preview.html?material=acrylic-nameplate" class="text-blue-400 hover:underline">Explore Collection →</a>
             </div>
 
         </div>
@@ -835,7 +835,7 @@
 
         function applySavedTheme() {
             const savedTheme = localStorage.getItem(THEME_KEY);
-            const isDayMode = savedTheme === 'day';
+            const isDayMode = savedTheme !== 'night';
             document.body.classList.toggle('day-mode', isDayMode);
             themeToggle?.setAttribute('aria-label', isDayMode ? 'Switch to night mode' : 'Switch to day mode');
         }

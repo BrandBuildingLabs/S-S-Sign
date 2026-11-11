@@ -20,7 +20,22 @@
             <span class="text-sm font-semibold uppercase tracking-[0.18em] text-blue-400">Product Preview</span>
             <h1 id="pageTitle" class="mt-3 text-4xl font-bold md:text-6xl">Product Gallery</h1>
             <p id="pageSubtitle" class="mt-4 max-w-3xl text-base text-gray-300 md:text-lg"></p>
-            <div id="materialChips" class="mt-6 flex flex-wrap gap-2"></div>
+            <div class="preview-filters mt-6" aria-label="Product filters">
+    <label class="preview-filter">
+        <span class="preview-filter-label">Material</span>
+        <select id="materialFilter" class="preview-select" aria-label="Choose material">
+            <option value="silver">Silver Stainless Steel</option>
+            <option value="gold">Gold Stainless Steel</option>
+            <option value="rosegold">Rose Gold Stainless Steel</option>
+            <option value="acrylic">Acrylic</option>
+            <option value="stone">Stone</option>
+        </select>
+    </label>
+    <label class="preview-filter">
+        <span class="preview-filter-label">Product model</span>
+        <select id="modelFilter" class="preview-select" aria-label="Choose product model"></select>
+    </label>
+</div>
         </section>
 
         <section class="mx-auto w-full max-w-7xl">
@@ -285,32 +300,63 @@
 };
    
         const params = new URLSearchParams(window.location.search);
+        const MATERIAL_GROUPS = {
+            silver: { models: [['ss-nameplate-silver', 'Nameplate — Engraved'], ['ss-nameplate-silver_em', 'Nameplate — Embossed'], ['ss-nameplate-silver-LED', 'Nameplate with LED'], ['ss-letters-silver', 'Cut-out Letters'], ['ss-letters-silver-LED', 'Cut-out Letters with LED']] },
+            gold: { models: [['ss-nameplate-gold', 'Nameplate — Engraved'], ['ss-nameplate-gold_em', 'Nameplate — Embossed'], ['ss-nameplate-gold-LED', 'Nameplate with LED'], ['ss-letters-gold', 'Cut-out Letters'], ['ss-letters-gold-LED', 'Cut-out Letters with LED']] },
+            rosegold: { models: [['ss-nameplate-rosegold', 'Nameplate — Engraved'], ['ss-nameplate-rosegold_em', 'Nameplate — Embossed'], ['ss-letters-rosegold', 'Cut-out Letters']] },
+            acrylic: { models: [['acrylic-nameplate', 'Acrylic 8mm Nameplate']] },
+            stone: { models: [['granite-board', 'Black Granite — Engraved'], ['granite-board-em', 'Black Granite — Embossed'], ['white-board', 'White Marble — Engraved']] }
+        };
+
         let currentMaterial = params.get('material') || 'ss-nameplate-silver';
         if (!catalog[currentMaterial]) currentMaterial = 'ss-nameplate-silver';
 
         const pageTitle = document.getElementById('pageTitle');
         const pageSubtitle = document.getElementById('pageSubtitle');
         const gallery = document.getElementById('gallery');
-        const materialChips = document.getElementById('materialChips');
+        const materialFilter = document.getElementById('materialFilter');
+        const modelFilter = document.getElementById('modelFilter');
 
-        function renderChips() {
-            materialChips.innerHTML = Object.entries(catalog).map(([key, item]) => `
-                <a href="preview.html?material=${encodeURIComponent(key)}" class="material-chip ${key === currentMaterial ? 'active' : ''} rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-white/15">${item.title}</a>
-            `).join('');
+        function groupForProduct(productKey) {
+            return Object.entries(MATERIAL_GROUPS).find(([, group]) => group.models.some(([key]) => key === productKey))?.[0] || 'silver';
+        }
+
+        function updatePreviewUrl() {
+            window.history.replaceState({}, '', `preview.html?material=${encodeURIComponent(currentMaterial)}`);
+        }
+
+        function renderFilters() {
+            const groupKey = groupForProduct(currentMaterial);
+            materialFilter.value = groupKey;
+            modelFilter.innerHTML = MATERIAL_GROUPS[groupKey].models.map(([key, label]) => `<option value="${key}">${label}</option>`).join('');
+            modelFilter.value = currentMaterial;
         }
 
         function renderGallery() {
             const item = catalog[currentMaterial];
             pageTitle.textContent = item.title;
             pageSubtitle.textContent = item.subtitle;
-            gallery.innerHTML = item.images.map((src, index) => `
+            gallery.innerHTML = item.images.length ? item.images.map((src, index) => `
                 <figure class="gallery-item">
                     <img src="${src}" alt="${item.title} product photo ${index + 1}" loading="lazy">
                 </figure>
-            `).join('');
+            `).join('') : '<p class="gallery-empty">Photos for this model will be added soon.</p>';
         }
 
-        renderChips();
+        materialFilter.addEventListener('change', () => {
+            currentMaterial = MATERIAL_GROUPS[materialFilter.value].models[0][0];
+            renderFilters();
+            updatePreviewUrl();
+            renderGallery();
+        });
+
+        modelFilter.addEventListener('change', () => {
+            currentMaterial = modelFilter.value;
+            updatePreviewUrl();
+            renderGallery();
+        });
+
+        renderFilters();
         renderGallery();
     </script>
 </body>

@@ -10,3 +10,12 @@ body { font-family: 'Inter', sans-serif; background: #0a0a0a; color: #fff; }
 @media (min-width: 640px) { .gallery { column-count: 2; } }
 @media (min-width: 1024px) { .gallery { column-count: 3; } }
 @media (min-width: 1280px) { .gallery { column-count: 4; } }
+.preview-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; max-width: 44rem; }
+.preview-filter { display: grid; gap: 0.4rem; }
+.preview-filter-label { color: #aeb8c8; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.preview-select { width: 100%; min-height: 2.8rem; border: 1px solid rgba(255,255,255,0.16); border-radius: 0.65rem; background: rgba(255,255,255,0.08); color: #fff; padding: 0.65rem 0.85rem; font: inherit; font-size: 0.9rem; font-weight: 600; outline: none; }
+.preview-select:focus { border-color: #60a5fa; box-shadow: 0 0 0 3px rgba(96,165,250,0.18); }
+.preview-select option { background: #15171b; color: #fff; }
+#pageTitle { max-width: 42rem; font-size: clamp(1.8rem, 4vw, 3.6rem); line-height: 1.08; }
+.gallery-empty { padding: 2rem; color: #aeb8c8; }
+@media (max-width: 639px) { .preview-filters { grid-template-columns: 1fr; } }

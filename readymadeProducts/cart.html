@@ -189,7 +189,7 @@
   }
 
   function applySavedTheme() {
-    document.body.classList.toggle('day-mode', localStorage.getItem(THEME_KEY) === 'day');
+    document.body.classList.toggle('day-mode', localStorage.getItem(THEME_KEY) !== 'night');
   }
 
   document.getElementById('order-button').addEventListener('click', sendOrder);

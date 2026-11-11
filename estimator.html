@@ -183,6 +183,11 @@
         const previewProducts = document.getElementById('previewProducts');
         const createOwnPlate  = document.getElementById('createOwnPlate');
         const themeToggle     = document.getElementById('themeToggle');
+        const THEME_KEY = 'sssign-theme';
+
+        const isDayMode = localStorage.getItem(THEME_KEY) !== 'night';
+        document.body.classList.toggle('day-mode', isDayMode);
+        themeToggle.setAttribute('aria-label', isDayMode ? 'Switch to night mode' : 'Switch to day mode');
 
         // ── Rebuild Product dropdown when Material changes ─────────────────────
         function rebuildProducts() {
@@ -351,6 +356,7 @@
         themeToggle.addEventListener('click', () => {
 
             const isDayMode = document.body.classList.toggle('day-mode');
+            localStorage.setItem(THEME_KEY, isDayMode ? 'day' : 'night');
             themeToggle.setAttribute('aria-label', isDayMode ? 'Switch to night mode' : 'Switch to day mode');
             themeToggle.classList.remove('slide');
             void themeToggle.offsetWidth;
